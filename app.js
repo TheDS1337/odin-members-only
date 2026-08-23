@@ -57,6 +57,10 @@ const validatePassword = password => {
   return true;
 }
 
+const validatePasswordConfirmation = (password, { req }) => {
+  return password === req.body.password;
+}
+
 app.post("/sign-up", [
   body("firstName").trim()
     .notEmpty().withMessage("First name is required.")
@@ -78,7 +82,10 @@ app.post("/sign-up", [
   body("password")
     .notEmpty().withMessage("Password is required.")
     .isLength({ min: 4, max: 32 }).withMessage("Password should be between 4 and 32 characters long.")
-    .custom(validatePassword)
+    .custom(validatePassword),
+
+  body("confirmPassword")
+    .custom(validatePasswordConfirmation)
 ], 
   (req, res) => {
     // Check if the previous middleware through any validation errors
