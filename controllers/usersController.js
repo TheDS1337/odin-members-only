@@ -1,4 +1,5 @@
 import { body, matchedData, validationResult } from "express-validator";
+import bcrypt from "bcryptjs";
 import Users from "../db/users.js";
 
 const validateCapitalizedName = name => {
@@ -66,16 +67,25 @@ const signupPost = [
     body("confirmPassword")
       .custom(validatePasswordConfirmation).withMessage("Password mismatch."),
 
-    (req, res) => {
+    async (req, res, next) => {
         // Check if the previous middleware through any validation errors
         const errors = validationResult(req);
 
         if( !errors.isEmpty() ) 
-        return res.status(400).json({ errors: errors.array() });  // maybe change it later to show errors in html form
+            return res.status(400).json({ errors: errors.array() });  // maybe change it later to show errors in html form
 
-        const formData = matchedData(req);
+        const { firstName, lastName, username, password } = matchedData(req);
 
-        res.status(201).json(formData);
+        // We now push the created user into the database
+        try {
+            await Users.addUser(username, await bcrypt.hash(password, 10), firstName, lastName);
+
+            // Redirect the client to the main page
+            res.redirect("/");
+        } catch (error) {
+            console.error(error);
+            next(error);
+        }
     }
 ]
 

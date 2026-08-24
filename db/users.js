@@ -6,6 +6,14 @@ async function getUserByUsername(username) {
     return result ? result.rows[0] : [];
 }
 
+async function addUser(username, password, firstName, lastName) {
+    await pool.query(
+        "INSERT INTO users (username, password, first_name, last_name) VALUES ($1, $2, $3, $4)",
+        [username, password, firstName, lastName]
+    );
+}
+
 export default {
-    getUserByUsername
+    getUserByUsername,
+    addUser
 };
