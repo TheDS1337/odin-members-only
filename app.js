@@ -15,11 +15,11 @@ app.set("view engine", "ejs");
 app.use(express.urlencoded({ extended: true }));
 
 // Incoming sign-up requests
-app.get("/sign-up", (req, res) => {
-  res.render("sign-up");
-});
-
+app.get("/sign-up", UsersController.signupGet);
 app.post("/sign-up", UsersController.signupPost);
+
+app.get("/join-club", UsersController.joinClubGet);
+app.post("/join-club", UsersController.joinClubPost);
 
 // Start listening to incoming requests from clients
 app.listen(PORT, HOST, (error) => {

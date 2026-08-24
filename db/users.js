@@ -8,12 +8,17 @@ async function getUserByUsername(username) {
 
 async function addUser(username, password, firstName, lastName) {
     await pool.query(
-        "INSERT INTO users (username, password, first_name, last_name) VALUES ($1, $2, $3, $4)",
-        [username, password, firstName, lastName]
+        "INSERT INTO users (username, password, first_name, last_name, is_in_club) VALUES ($1, $2, $3, $4)",
+        [username, password, firstName, lastName, false]
     );
+}
+
+async function setClubMemberStatus(username, isInClub) {
+    await pool.query("UPDATE users SET is_in_club = $2 WHERE username = $1", [username, isInClub]);
 }
 
 export default {
     getUserByUsername,
-    addUser
+    addUser,
+    setClubMemberStatus
 };

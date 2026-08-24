@@ -41,6 +41,10 @@ const validatePassword = password => {
 
 const validatePasswordConfirmation = (password, { req }) => password === req.body.password;
 
+function signupGet(req, res) {
+    res.render("sign-up");
+}
+
 const signupPost = [
     body("firstName").trim()
       .notEmpty().withMessage("First name is required.")
@@ -89,6 +93,22 @@ const signupPost = [
     }
 ]
 
+function joinClubGet(req, res) {
+    res.render("join-club");
+}
+
+async function joinClubPost(req, res) {
+    if( req.body.passcode !== process.env.CLUB_PASSCODE ) {
+        res.status(400).send("You are not one.");
+    } else {
+        await Users.setClubMemberStatus("anime"/*I need to somehow get the username here*/, true);
+        res.redirect("/");
+    }
+}
+
 export default {
-    signupPost
+    signupGet,
+    signupPost,
+    joinClubGet,
+    joinClubPost
 }
