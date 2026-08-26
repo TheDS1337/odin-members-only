@@ -1,6 +1,7 @@
 import path from "node:path";
 import express from "express";
 import UsersController from "./controllers/usersController.js";
+import Passport from "./passport.js"
 
 const PORT = process.env.PORT || 3000;
 const HOST = '0.0.0.0';
@@ -14,17 +15,25 @@ app.set("view engine", "ejs");
 // Sent the form data to req.body in POST requests
 app.use(express.urlencoded({ extended: true }));
 
+// Passport authentication on every request
+app.use(...Passport.authenticate);
+
 // Incoming sign-up requests
 app.get("/sign-up", UsersController.signupGet);
-app.post("/sign-up", UsersController.signupPost);
+app.post("/sign-up", ...UsersController.signupPost);
 
+// Incoming join the club requests
 app.get("/join-club", UsersController.joinClubGet);
 app.post("/join-club", UsersController.joinClubPost);
 
+// Incoming log-in requests
+app.get("/", UsersController.loginGet);
+app.post("/log-in", UsersController.loginPost);
+
 // Start listening to incoming requests from clients
 app.listen(PORT, HOST, (error) => {
-  if( error )
-    throw error;
-  
-  console.log(`My first Express app - listening on port ${PORT}!`);
+    if( error )
+        throw error;
+
+    console.log(`My first Express app - listening on port ${PORT}!`);
 });

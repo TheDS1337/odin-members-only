@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+</head>
+<body>
+    <pre><%= JSON.stringify(locals.user, null, 2) %></pre>
+    <% if( user ) {%>
+        <h1>Welcome back <%= user.firstName %> <%= user.lastName %>, you are logged in as: <%= user.username %>!</h1>
+    <% } else {%>
+        <h1>Login</h1>
+        <form action="/log-in" method="POST">
+
+            <label for="username">Username:</label>
+            <input id="username" name="username" placeholder="username" type="text" />
+            
+            <label for="password">Password:</label>
+            <input id="password" name="password" type="password" />
+
+            <button type="submit">Login</button>
+        </form>
+    <%}%>
+</body>
+</html>
