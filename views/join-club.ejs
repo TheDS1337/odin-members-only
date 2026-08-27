@@ -1,16 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Join the club!</title>
-    </head>
-<body>
-    <h1>Are you one of the special ones?</h1>
-    <form action="/join-club" method="POST">    
-        <label for="passcode">Enter the club passcode and prove your fidelity:</label>
-        <input id="passcode" name="passcode" type="passcode" />
+    <head>
+        <meta charset="UTF-8">
+        <link rel="stylesheet" href="/styles.css">
 
-        <button type="submit">Enter</button>
-    </form>
-</body>
+        <title>Join the club!</title>
+    </head>
+    <body>
+        <main>
+            <h1>Are you one of the special ones?</h1>
+
+            <form class="user-form" action="/join-club" method="POST">    
+                <label for="passcode">Enter the club passcode and prove your fidelity:</label>
+                <input id="passcode" name="passcode" type="password" />
+
+                <button type="submit">Enter</button>
+            </form>
+        </main>
+    </body>
 </html>

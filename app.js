@@ -1,6 +1,7 @@
 import path from "node:path";
 import express from "express";
 import UsersController from "./controllers/usersController.js";
+import MessagesController from "./controllers/messagesController.js";
 import Passport from "./passport.js"
 
 const PORT = process.env.PORT || 3000;
@@ -11,6 +12,9 @@ const app = express();
 
 app.set("views", path.join(import.meta.dirname, "views"));
 app.set("view engine", "ejs");
+
+// Set folder for any static html and/or css files
+app.use(express.static(path.join(import.meta.dirname, "public")));
 
 // Sent the form data to req.body in POST requests
 app.use(express.urlencoded({ extended: true }));
@@ -29,6 +33,10 @@ app.post("/join-club", UsersController.joinClubPost);
 // Incoming log-in requests
 app.get("/", UsersController.loginGet);
 app.post("/log-in", UsersController.loginPost);
+
+// Incoming new-message requests
+app.get("/new-message", MessagesController.newMessageGet);
+app.post("/new-message", MessagesController.newMessagePost);
 
 // Start listening to incoming requests from clients
 app.listen(PORT, HOST, (error) => {
