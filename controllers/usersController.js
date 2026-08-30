@@ -47,6 +47,13 @@ const validatePasswordConfirmation = (password, { req }) => {
     return true;
 }
 
+function homeGet(req, res, next) {
+    if( req.user )
+        return next();
+    
+    res.render("log-in");
+}
+
 function signupGet(req, res) {
     res.render("sign-up");
 }
@@ -112,10 +119,6 @@ async function joinClubPost(req, res) {
     }
 }
 
-function loginGet(req, res) {
-    res.render("log-in", { user: req.user });
-}
-
 const loginPost = Passport.passport.authenticate("local", {
     successRedirect: "/",
     failureRedirect: "/",
@@ -123,10 +126,10 @@ const loginPost = Passport.passport.authenticate("local", {
 });
 
 export default {
+    homeGet,
     signupGet,
     signupPost,
     joinClubGet,
     joinClubPost,
-    loginGet,
     loginPost
 }

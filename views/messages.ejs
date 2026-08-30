@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <link rel="stylesheet" href="/styles.css">
+        
+        <title>Home page</title>
+    </head>
+    <body>
+        <main class="welcome-container">
+            <h1>
+                Welcome back,
+                <span class="user-name">
+                    <%= user.first_name %> <%= user.last_name %>
+                </span>
+            </h1>
+
+            <p class="username">
+                Logged in as <strong><%= user.username %></strong>
+            </p>
+
+            <% if( messages && messages.length > 0 ) { %>
+                <div class="messages-container">
+                    <% messages.forEach( msg => { %>
+                        <article class="message-card">
+                            <h2 class="message-title">
+                                <%= msg.title %>
+                            </h2>
+
+                            <p class="message-meta">
+                                From <strong><%= user.is_in_club ? msg.author : "Anonymous" %></strong>
+                                <span class="message-separator">•</span>
+                                <%= msg.formattedTime %>
+                            </p>
+
+                            <p class="message-content">
+                                <%= msg.content %>
+                            </p>
+
+                        </article>
+                    <% }); %>
+                </div>
+            <% } %>
+
+            <div class="user-actions">
+                <a href="/new-message" class="action-button">
+                    Create a new message
+                </a>
+
+                <a href="/join-club" class="secondary-link">
+                    Join the club
+                </a>
+            </div>
+        </main>
+    </body>
+</html>

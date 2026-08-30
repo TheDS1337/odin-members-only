@@ -1,8 +1,8 @@
 import path from "node:path";
 import express from "express";
+import Passport from "./passport.js"
 import UsersController from "./controllers/usersController.js";
 import MessagesController from "./controllers/messagesController.js";
-import Passport from "./passport.js"
 
 const PORT = process.env.PORT || 3000;
 const HOST = '0.0.0.0';
@@ -22,6 +22,9 @@ app.use(express.urlencoded({ extended: true }));
 // Passport authentication on every request
 app.use(...Passport.authenticate);
 
+// Home page requests
+app.get("/", UsersController.homeGet, MessagesController.homeGet);
+
 // Incoming sign-up requests
 app.get("/sign-up", UsersController.signupGet);
 app.post("/sign-up", ...UsersController.signupPost);
@@ -31,7 +34,6 @@ app.get("/join-club", UsersController.joinClubGet);
 app.post("/join-club", UsersController.joinClubPost);
 
 // Incoming log-in requests
-app.get("/", UsersController.loginGet);
 app.post("/log-in", UsersController.loginPost);
 
 // Incoming new-message requests
