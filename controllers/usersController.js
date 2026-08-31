@@ -128,11 +128,21 @@ const loginPost = Passport.passport.authenticate("local", {
     failureMessage: true
 });
 
+async function logoutPost(req, res) {
+    req.logout((err) => {
+        if( err )
+            return next(err);
+
+        res.redirect("/");
+    });
+}
+
 export default {
     homeGet,
     signupGet,
     signupPost,
     joinClubGet,
     joinClubPost,
-    loginPost
+    loginPost,
+    logoutPost
 }

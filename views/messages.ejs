@@ -8,16 +8,26 @@
     </head>
     <body>
         <main class="welcome-container">
-            <h1>
-                Welcome back,
-                <span class="user-name">
-                    <%= user.first_name %> <%= user.last_name %>
-                </span>
-            </h1>
+            <div class="home-header">
+                <div>
+                    <h1>
+                        Welcome back,
+                        <span class="user-name">
+                            <%= user.first_name %> <%= user.last_name %>
+                        </span>
+                    </h1>
 
-            <p class="username">
-                Logged in as <strong><%= user.username %></strong>
-            </p>
+                    <p class="username">
+                        Logged in as <strong><%= user.username %></strong>
+                    </p>
+                </div>
+
+                <form action="/log-out" method="POST">
+                    <button type="submit" class="logout-button">
+                        Log out
+                    </button>
+                </form>
+            </div>
 
             <% if( messages && messages.length > 0 ) { %>
                 <div class="messages-container">

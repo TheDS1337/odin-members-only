@@ -36,6 +36,9 @@ app.post("/join-club", UsersController.joinClubPost);
 // Incoming log-in requests
 app.post("/log-in", UsersController.loginPost);
 
+// Incoming log-out requests
+app.post("/log-out", UsersController.logoutPost);
+
 // Incoming new-message requests
 app.get("/new-message", MessagesController.newMessageGet);
 app.post("/new-message", MessagesController.newMessagePost);
