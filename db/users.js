@@ -8,10 +8,10 @@ async function getUserByUsername(username) {
     return (await pool.query(`SELECT * FROM users WHERE username = $1;`, [username])).rows[0];
 }
 
-async function addUser(username, password, firstName, lastName) {
+async function addUser(username, password, firstName, lastName, isAdmin) {
     await pool.query(
-        "INSERT INTO users (username, password, first_name, last_name, is_in_club) VALUES ($1, $2, $3, $4, $5);",
-        [username, password, firstName, lastName, false]
+        "INSERT INTO users (username, password, first_name, last_name, is_in_club, is_admin) VALUES ($1, $2, $3, $4, $5, $6);",
+        [username, password, firstName, lastName, false, isAdmin]
     );
 }
 

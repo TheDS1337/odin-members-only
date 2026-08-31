@@ -84,6 +84,9 @@ const signupPost = [
     body("confirmPassword")
         .custom(validatePasswordConfirmation),
 
+    body("isAdmin")
+        .customSanitizer(value => value === "yes"),
+
     async (req, res, next) => {
         // Check if the previous middleware threw any validation errors
         const errors = validationResult(req);
@@ -91,11 +94,11 @@ const signupPost = [
         if( !errors.isEmpty() ) 
             return res.status(400).json({ errors: errors.array() });  // maybe change it later to show errors in html form
 
-        const { firstName, lastName, username, password } = matchedData(req);
+        const { firstName, lastName, username, password, isAdmin } = matchedData(req);
 
         // We now push the created user into the database
         try {
-            await Users.addUser(username, await bcrypt.hash(password, 10), firstName, lastName);
+            await Users.addUser(username, await bcrypt.hash(password, 10), firstName, lastName, isAdmin);
 
             // Redirect the client to the main page
             res.redirect("/");
