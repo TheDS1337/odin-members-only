@@ -40,6 +40,8 @@ app.post("/log-in", UsersController.loginPost);
 app.get("/new-message", MessagesController.newMessageGet);
 app.post("/new-message", MessagesController.newMessagePost);
 
+app.post("/remove-message", MessagesController.removeMessagePost);
+
 // Start listening to incoming requests from clients
 app.listen(PORT, HOST, (error) => {
     if( error )

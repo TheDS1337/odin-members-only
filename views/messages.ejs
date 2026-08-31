@@ -37,6 +37,14 @@
                                 <%= msg.content %>
                             </p>
 
+                            <% if( user.is_admin ) { %>
+                                <form action="/remove-message" method="POST" class="remove-message-form">
+                                    <input type="hidden" name="messageId" value="<%= msg.id %>">
+                                    <button type="submit" class="remove-message-button">
+                                        Remove message
+                                    </button>
+                                </form>
+                            <% } %>
                         </article>
                     <% }); %>
                 </div>

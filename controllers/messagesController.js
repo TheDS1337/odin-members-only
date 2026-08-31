@@ -53,8 +53,16 @@ async function newMessagePost(req, res) {
     res.redirect("/");
 }
 
+async function removeMessagePost(req, res) {
+    if( req.user.is_admin )
+        await Messages.removeMessageById(req.body.messageId);
+
+    res.redirect("/");
+}
+
 export default {
     homeGet,
     newMessageGet,
-    newMessagePost
+    newMessagePost,
+    removeMessagePost
 }

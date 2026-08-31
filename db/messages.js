@@ -1,7 +1,7 @@
 import pool from "./pool.js";
 
 async function getMessages(id) {
-    return (await pool.query(`SELECT u.first_name || ' ' || u.last_name as author,
+    return (await pool.query(`SELECT m.id, u.first_name || ' ' || u.last_name as author,
         m.title,
         m.content,
         m.time_written
@@ -16,7 +16,12 @@ async function addMessage(userId, title, content) {
     );
 }
 
+async function removeMessageById(msgId) {
+    await pool.query("DELETE FROM messages WHERE id = $1;", [msgId]);
+}
+
 export default {
     getMessages,
-    addMessage
+    addMessage,
+    removeMessageById
 };

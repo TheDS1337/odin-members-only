@@ -139,3 +139,19 @@ h1 {
 
     text-align: center;
 }
+
+.remove-message-form {
+    margin-top: 1.25rem;
+}
+
+.remove-message-button {
+    padding: 0.4rem 0.75rem;
+
+    font: inherit;
+    font-size: 0.85rem;
+
+    border: 1px solid;
+    border-radius: 5px;
+
+    cursor: pointer;
+}
