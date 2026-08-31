@@ -1,38 +1,42 @@
 import Messages from "../db/messages.js";
 
 function formatMessageTime(time) {
-        const date = new Date(time);
-        const now = new Date();
+    const date = new Date(time);
 
-        const diff = now - date;
-        const minutes = Math.floor(diff / 60000);
-        const hours = Math.floor(diff / 3600000);
-        const days = Math.floor(diff / 86400000);
+    if (Number.isNaN(date.getTime()))
+        return "Unknown date";
 
-        if (minutes < 1)
-            return "just now";
+    const now = new Date();
 
-        if (minutes < 60)
-            return `${minutes} minute${minutes === 1 ? "" : "s"} ago`;
+    const diff = now - date;
+    const minutes = Math.floor(diff / 60000);
+    const hours = Math.floor(diff / 3600000);
+    const days = Math.floor(diff / 86400000);
 
-        if (hours < 24)
-            return `${hours} hour${hours === 1 ? "" : "s"} ago`;
+    if (minutes < 1)
+        return "just now";
 
-        if (days === 1)
-            return `yesterday at ${date.toLocaleTimeString([], {
-                hour: "2-digit",
-                minute: "2-digit"
-            })}`;
+    if (minutes < 60)
+        return `${minutes} minute${minutes === 1 ? "" : "s"} ago`;
 
-        if (days < 7)
-            return `${days} days ago`;
+    if (hours < 24)
+        return `${hours} hour${hours === 1 ? "" : "s"} ago`;
 
-        return date.toLocaleDateString([], {
-            day: "numeric",
-            month: "short",
-            year: "numeric"
-        });
-    }
+    if (days === 1)
+        return `yesterday at ${date.toLocaleTimeString([], {
+            hour: "2-digit",
+            minute: "2-digit"
+        })}`;
+
+    if (days < 7)
+        return `${days} days ago`;
+
+    return date.toLocaleDateString([], {
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+    });
+}
 
 async function homeGet(req, res) {
     const messages = await Messages.getMessages();

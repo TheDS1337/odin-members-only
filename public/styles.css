@@ -155,3 +155,8 @@ h1 {
 
     cursor: pointer;
 }
+
+.hidden-user {
+    font-style: italic;
+    opacity: 0.6;
+}

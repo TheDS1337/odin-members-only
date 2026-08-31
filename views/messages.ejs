@@ -28,7 +28,13 @@
                             </h2>
 
                             <p class="message-meta">
-                                From <strong><%= user.is_in_club ? msg.author : "Anonymous" %></strong>
+                                From
+                                <% if( user.is_in_club ) { %>
+                                    <strong><%= msg.author %></strong>
+                                <% } else { %>
+                                    <span class="hidden-user">Hidden user</span>
+                                <% } %>
+
                                 <span class="message-separator">•</span>
                                 <%= msg.formattedTime %>
                             </p>
